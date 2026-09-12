@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>من الطبيعة إلى بيتك | خضار وفواكه طازجة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#FAF3E1;
+    --cream-deep:#F1E7CC;
+    --forest:#1F5C3D;
+    --forest-deep:#123D28;
+    --forest-soft:#DCEBDF;
+    --wood:#7C4A25;
+    --wood-light:#C68B4F;
+    --wood-dark:#4E2E16;
+    --gold:#E7A83D;
+    --tomato:#D6472E;
+    --ink:#2B2118;
+    --ink-soft:#6b5f4e;
+    --card:#FFFFFF;
+    --radius-lg:26px;
+    --radius-md:16px;
+    --radius-sm:10px;
+    --shadow: 0 10px 24px -12px rgba(60,40,10,0.35);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;padding:0;width:100%;min-width:0;overflow-x:hidden;}
+  body{
+    font-family:'Tajawal',sans-serif;
+    background:
+      radial-gradient(circle at 15% 0%, #cfe7d2 0%, transparent 45%),
+      radial-gradient(circle at 100% 10%, #fff3d0 0%, transparent 40%),
+      linear-gradient(180deg,#eef6ea 0%, #e3ecdd 100%);
+    color:var(--ink);
+    min-height:100dvh;
+    display:flex;
+    justify-content:center;
+    padding:0;
+  }
+  .display{font-family:'Lalezar',cursive; letter-spacing:0.5px;}
+
+  /* ---------- App shell ---------- */
+  #app{
+    width:100%;
+    max-width:1180px;
+    min-height:100vh;
+    background:var(--cream);
+    position:relative;
+    display:flex;
+    flex-direction:column;
+    box-shadow:0 0 60px rgba(20,40,20,0.18);
+    overflow:hidden;
+  }
+
+  /* Responsive desktop/tablet layout */
+  @media (min-width: 700px){
+    body{
+      padding:24px;
+      align-items:flex-start;
+    }
+
+    #app{
+      min-height:calc(100vh - 48px);
+      max-height:calc(100vh - 48px);
+      border-radius:28px;
+    }
+
+    .screen.active{
+      min-height:0;
+    }
+
+    .body-scroll{
+      padding:20px 28px 110px;
+    }
+
+    .hero{
+      padding:10px 28px 28px;
+    }
+
+    .hero .tagline{
+      font-size:34px;
+    }
+
+    .hero .sub{
+      font-size:15px;
+    }
+
+    .search-bar{
+      max-width:760px;
+      margin-inline:auto;
+    }
+
+    .section-title{
+      max-width:1100px;
+      margin-inline:auto;
+    }
+
+    .quick-scroll{
+      max-width:1100px;
+      margin-inline:auto;
+      gap:18px;
+    }
+
+    .quick-item{
+      width:76px;
+    }
+
+    .quick-item .circle{
+      width:70px;
+      height:70px;
+      font-size:32px;
+    }
+
+    .grid{
+      grid-template-columns:repeat(3, minmax(0, 1fr));
+      gap:16px;
+      max-width:1100px;
+      margin-inline:auto;
+    }
+
+    .card{
+      padding:16px;
+    }
+
+    .card .icon-wrap{
+      height:110px;
+      font-size:52px;
+    }
+
+    .row{
+      max-width:900px;
+      margin-inline:auto;
+    }
+
+    .profile-card,
+    .orders-box{
+      max-width:900px;
+      margin-inline:auto;
+    }
+
+    .banner-footer{
+      max-width:1100px;
+      margin-inline:auto;
+    }
+
+    .bottom-nav{
+      border-radius:0 0 28px 28px;
+      padding:12px 20px;
+    }
+
+    .nav-btn{
+      font-size:12px;
+      padding:6px 18px;
+    }
+
+    .nav-btn .nic{
+      font-size:21px;
+    }
+  }
+
+  @media (min-width: 1050px){
+    #app{
+      max-width:1280px;
+    }
+
+    .grid{
+      grid-template-columns:repeat(4, minmax(0, 1fr));
+    }
+
+    .body-scroll{
+      padding-inline:40px;
+    }
+  }
+
+  @media (max-width: 360px){
+    .topbar{
+      padding-inline:10px;
+    }
+
+    .loc-pill{
+      font-size:11px;
+      padding:5px 8px;
+    }
+
+    .top-icons{
+      gap:5px;
+    }
+
+    .icon-btn{
+      width:31px;
+      height:31px;
+    }
+
+    .hero{
+      padding-inline:12px;
+    }
+
+    .body-scroll{
+      padding-inline:10px;
+    }
+
+    .grid{
+      gap:8px;
+    }
+
+    .card{
+      padding:9px;
+    }
+
+    .card .icon-wrap{
+      height:68px;
+      font-size:34px;
+    }
+
+    .card .name{
+      font-size:13px;
+    }
+
+    .card .price{
+      font-size:11.5px;
+    }
+
+    .add-btn{
+      font-size:11.5px;
+    }
+  }
+  .leafy-bg{
+    background-image:
+      radial-gradient(circle at 10% 10%, rgba(255,255,255,0.18) 0, transparent 35%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%2336704a' stroke-opacity='0.22' stroke-width='2'%3E%3Cpath d='M10 100 Q30 60 10 20'/%3E%3Cpath d='M10 100 Q30 60 10 20 M6 40 Q16 40 20 30 M6 70 Q18 70 22 60'/%3E%3Cpath d='M100 15 Q80 45 100 90'/%3E%3Cpath d='M96 40 Q106 42 110 32 M96 65 Q108 66 112 56'/%3E%3C/g%3E%3C/svg%3E");
+    background-color:var(--forest-deep);
+    background-repeat:repeat;
+  }
+
+  /* ---------- Top bar ---------- */
+  .topbar{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:14px 16px 10px;
+    color:#fff;
+  }
+  .loc-pill{
+    display:flex; align-items:center; gap:6px;
+    background:rgba(255,255,255,0.14);
+    border:1px solid rgba(255,255,255,0.35);
+    padding:6px 12px;
+    border-radius:999px;
+    font-size:12.5px;
+    font-weight:500;
+    backdrop-filter:blur(2px);
+  }
+  .loc-pill span.city{font-weight:700;}
+  .top-icons{display:flex; gap:8px;}
+  .icon-btn{
+    width:34px;height:34px;border-radius:50%;
+    background:rgba(255,255,255,0.16);
+    border:1px solid rgba(255,255,255,0.3);
+    display:flex;align-items:center;justify-content:center;
+    color:#fff; font-size:15px; cursor:pointer; position:relative;
+  }
+  .icon-btn.notif{background:var(--tomato); border-color:var(--tomato);}
+  .icon-btn .dot{
+    position:absolute; top:-2px; left:-2px;
+    width:9px;height:9px;border-radius:50%;
+    background:var(--gold); border:2px solid var(--forest-deep);
+  }
+
+  /* ---------- Sign (wooden oval title) ---------- */
+  .sign-wrap{ display:flex; justify-content:center; padding:2px 20px 18px; }
+  .sign{
+    background:linear-gradient(180deg,#e9c98c,#d9a95f);
+    border:3px solid var(--wood-dark);
+    border-radius:999px;
+    padding:10px 30px;
+    box-shadow: inset 0 2px 0 rgba(255,255,255,0.35), 0 6px 14px rgba(0,0,0,0.25);
+    display:flex; align-items:center; gap:8px;
+  }
+  .sign h1, .sign h2{
+    margin:0; color:var(--wood-dark); font-size:19px; font-weight:400;
+  }
+
+  /* ---------- Hero (home) ---------- */
+  .hero{
+    padding:6px 20px 22px;
+    color:#fff;
+    text-align:center;
+    position:relative;
+  }
+  .hero .tagline{
+    font-size:26px; margin:4px 0 2px; line-height:1.3;
+  }
+  .hero .sub{
+    font-size:13.5px; opacity:0.9; margin:0 0 16px; font-weight:500;
+  }
+  .search-bar{
+    display:flex; align-items:center; gap:8px;
+    background:#fff; border-radius:999px;
+    padding:11px 16px; box-shadow:var(--shadow);
+  }
+  .search-bar input{
+    border:none; outline:none; flex:1; font-family:inherit;
+    font-size:14px; background:transparent; color:var(--ink);
+  }
+  .search-bar .go{color:var(--tomato); font-size:16px;}
+  .search-bar.small{padding:9px 14px;}
+
+  /* ---------- Body / scroll area ---------- */
+  .screen{ display:none; flex-direction:column; flex:1; }
+  .screen.active{ display:flex; }
+  .body-scroll{
+    flex:1; min-height:0; overflow-y:auto; padding:16px 16px 110px;
+    -ms-overflow-style:none; scrollbar-width:none;
+  }
+  .body-scroll::-webkit-scrollbar{display:none;}
+
+  .section-title{
+    display:flex; align-items:center; justify-content:space-between;
+    background:linear-gradient(90deg,var(--forest),var(--forest-deep));
+    color:#fff; padding:11px 18px; border-radius:999px;
+    font-size:15px; font-weight:700; margin:14px 0 12px;
+    box-shadow:var(--shadow);
+  }
+  .section-title .chev{opacity:0.85;}
+
+  .quick-scroll{ display:flex; gap:14px; overflow-x:auto; padding:2px 2px 10px; }
+  .quick-item{ flex:0 0 auto; text-align:center; width:64px; cursor:pointer; }
+  .quick-item .circle{
+    width:60px;height:60px;border-radius:50%;
+    background:var(--card); display:flex; align-items:center; justify-content:center;
+    font-size:28px; box-shadow:var(--shadow); margin-bottom:6px;
+    border:2px solid var(--forest-soft);
+  }
+  .quick-item span{font-size:11.5px; font-weight:700; color:var(--ink);}
+
+  .banner-footer{
+    margin-top:6px; border-radius:var(--radius-lg); overflow:hidden;
+    position:relative; padding:26px 18px; text-align:center; color:#fff;
+    background:linear-gradient(180deg, rgba(18,61,40,0.15), rgba(18,61,40,0.85)), var(--forest-deep);
+  }
+  .banner-footer p{margin:0; font-size:15px; font-weight:700; line-height:1.6;}
+
+  /* ---------- Filter chips ---------- */
+  .chips{ display:flex; gap:8px; overflow-x:auto; padding:2px 2px 14px; }
+  .chip{
+    flex:0 0 auto; padding:8px 16px; border-radius:999px;
+    background:#fff; border:1.5px solid var(--forest-soft); font-size:13px;
+    font-weight:700; color:var(--forest-deep); cursor:pointer; white-space:nowrap;
+    display:flex; align-items:center; gap:5px;
+  }
+  .chip.active{ background:var(--forest); color:#fff; border-color:var(--forest);}
+
+  /* ---------- Product grid & cards ---------- */
+  .grid{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .card{
+    background:var(--card); border-radius:var(--radius-md);
+    padding:12px; box-shadow:var(--shadow); position:relative;
+  }
+  .fav-btn{
+    position:absolute; top:8px; left:8px; background:rgba(255,255,255,0.85);
+    width:28px;height:28px;border-radius:50%; border:none;
+    display:flex;align-items:center;justify-content:center; font-size:14px;
+    cursor:pointer; color:#c9c2b4;
+  }
+  .fav-btn.active{ color:var(--tomato); }
+  .card .icon-wrap{
+    width:100%; height:78px; border-radius:var(--radius-sm);
+    background:var(--forest-soft); display:flex; align-items:center; justify-content:center;
+    font-size:40px; margin-bottom:8px;
+  }
+  .card .name{ font-weight:800; font-size:14.5px; margin:0 0 2px; }
+  .card .price{ color:var(--forest); font-weight:700; font-size:12.5px; margin:0 0 8px; }
+  .stepper{
+    display:flex; align-items:center; justify-content:space-between;
+    background:var(--forest-soft); border-radius:999px; padding:4px; margin-bottom:8px;
+  }
+  .stepper button{
+    width:26px;height:26px;border-radius:50%; border:none; background:#fff;
+    color:var(--forest); font-size:15px; font-weight:800; cursor:pointer;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .stepper .qty{ font-weight:800; font-size:13px; color:var(--forest-deep); }
+  .add-btn{
+    width:100%; border:none; background:var(--forest); color:#fff;
+    padding:9px; border-radius:999px; font-weight:700; font-size:12.5px;
+    cursor:pointer; font-family:inherit; transition:background .15s;
+  }
+  .add-btn.added{ background:var(--gold); color:var(--wood-dark); }
+
+  /* ---------- List rows (search / favorites / cart) ---------- */
+  .row{
+    display:flex; align-items:center; gap:12px; background:var(--card);
+    border-radius:var(--radius-md); padding:10px; margin-bottom:10px; box-shadow:var(--shadow);
+  }
+  .row .icon-wrap{
+    width:58px;height:58px;flex:0 0 58px; border-radius:var(--radius-sm);
+    background:var(--forest-soft); display:flex; align-items:center; justify-content:center; font-size:28px;
+  }
+  .row .info{ flex:1; min-width:0; }
+  .row .name{ font-weight:800; font-size:14px; margin:0 0 2px; }
+  .row .price{ color:var(--forest); font-weight:700; font-size:12px; margin:0; }
+  .row .stepper{ margin:0; padding:3px; }
+  .row .stepper button{ width:24px;height:24px; font-size:13px; }
+  .row .trash{
+    width:32px;height:32px;border-radius:50%; border:none; background:#fdece8;
+    color:var(--tomato); font-size:14px; cursor:pointer; flex:0 0 auto;
+  }
+  .row .row-fav{
+    width:32px;height:32px;border-radius:50%; border:none; background:#fdf1e2;
+    color:var(--tomato); font-size:14px; cursor:pointer; flex:0 0 auto;
+  }
+  .empty-state{
+    text-align:center; padding:50px 20px; color:var(--ink-soft);
+  }
+  .empty-state .emoji{font-size:44px; display:block; margin-bottom:10px;}
+  .empty-state p{ margin:4px 0; font-weight:700; }
+  .empty-state .cta{
+    display:inline-block; margin-top:14px; background:var(--forest); color:#fff;
+    padding:10px 22px; border-radius:999px; font-weight:700; cursor:pointer; font-size:13px;
+  }
+
+  /* ---------- Cart summary bar ---------- */
+  .cart-summary{
+    position:sticky; bottom:0; background:var(--card); padding:14px 16px;
+    box-shadow:0 -8px 20px rgba(0,0,0,0.08); border-radius:20px 20px 0 0;
+  }
+  .cart-summary .total-row{
+    display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;
+  }
+  .cart-summary .total-row .label{font-size:13px; color:var(--ink-soft); font-weight:700;}
+  .cart-summary .total-row .value{font-size:19px; color:var(--tomato); font-weight:800;}
+  .checkout-btn{
+    width:100%; border:none; background:var(--forest); color:#fff; padding:13px;
+    border-radius:999px; font-weight:800; font-size:14.5px; cursor:pointer; font-family:inherit;
+    display:flex; align-items:center; justify-content:center; gap:8px;
+  }
+  .checkout-btn:disabled{ background:#b7c9bd; cursor:not-allowed; }
+
+  /* ---------- Account ---------- */
+  .profile-card{
+    background:var(--card); border-radius:var(--radius-lg); padding:18px; box-shadow:var(--shadow);
+    margin-bottom:16px;
+  }
+  .profile-head{ display:flex; align-items:center; gap:12px; margin-bottom:12px; }
+  .avatar{
+    width:54px;height:54px;border-radius:50%; background:var(--forest-soft);
+    display:flex; align-items:center; justify-content:center; font-size:24px; color:var(--forest);
+  }
+  .profile-head .name{ font-weight:800; font-size:16px; margin:0; }
+  .profile-head .mail{ font-size:12px; color:var(--ink-soft); margin:2px 0 0; }
+  .edit-btn{
+    margin-inline-start:auto; background:var(--forest-soft); color:var(--forest-deep);
+    border:none; border-radius:999px; padding:7px 14px; font-size:12px; font-weight:700; cursor:pointer;
+  }
+  .info-line{ display:flex; align-items:center; gap:10px; padding:9px 0; border-top:1px solid #f0ebdd; font-size:13px; }
+  .info-line .ic{ color:var(--forest); font-size:15px; width:18px; text-align:center;}
+  .orders-box{ background:var(--card); border-radius:var(--radius-lg); padding:14px 16px; box-shadow:var(--shadow); }
+  .orders-box h3{ margin:0 0 10px; font-size:14.5px; font-weight:800; color:var(--wood-dark);}
+  .order-row{ display:flex; align-items:center; gap:10px; padding:9px 0; border-top:1px solid #f0ebdd; }
+  .order-row:first-of-type{ border-top:none; }
+  .order-row .oicon{ width:38px;height:38px;border-radius:10px; background:var(--forest-soft); display:flex;align-items:center;justify-content:center;font-size:18px; }
+  .order-row .otext{ flex:1; }
+  .order-row .otext p{ margin:0; font-size:12.5px; font-weight:700; }
+  .order-row .otext span{ font-size:11px; color:var(--ink-soft); }
+  .status-pill{ font-size:10.5px; font-weight:700; padding:4px 10px; border-radius:999px; }
+  .status-delivered{ background:#dff3e5; color:var(--forest-deep); }
+  .status-prep{ background:#fff1d6; color:#a5720c; }
+
+  /* ---------- Confirmation ---------- */
+  .confirm-wrap{
+    flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center;
+    padding:30px; text-align:center; color:#fff;
+  }
+  .check-circle{
+    width:92px;height:92px;border-radius:50%; background:#fff; display:flex; align-items:center; justify-content:center;
+    font-size:44px; color:var(--forest); margin-bottom:18px; box-shadow:0 12px 30px rgba(0,0,0,0.3);
+    animation:pop .5s ease;
+  }
+  @keyframes pop{ 0%{transform:scale(0);} 70%{transform:scale(1.15);} 100%{transform:scale(1);} }
+  .confirm-wrap h2{ font-size:24px; margin:0 0 18px; }
+  .confirm-card{
+    background:rgba(255,255,255,0.12); border:1px solid rgba(255,255,255,0.3);
+    border-radius:var(--radius-lg); padding:18px 24px; width:100%; max-width:280px; margin-bottom:22px;
+  }
+  .confirm-card .line{ display:flex; justify-content:space-between; padding:7px 0; font-size:13px; border-top:1px solid rgba(255,255,255,0.2); }
+  .confirm-card .line:first-child{ border-top:none; }
+  .confirm-card .line b{ font-weight:800; }
+  .track-btn{
+    background:var(--gold); color:var(--wood-dark); border:none; padding:12px 28px;
+    border-radius:999px; font-weight:800; font-size:13.5px; cursor:pointer; font-family:inherit;
+  }
+
+  /* ---------- Bottom nav ---------- */
+  .bottom-nav{
+    position:sticky; bottom:0; display:flex; justify-content:space-around; align-items:center;
+    background:#fff; padding:9px 6px 8px; box-shadow:0 -6px 18px rgba(0,0,0,0.1);
+    z-index:20;
+  }
+  .nav-btn{
+    background:none; border:none; display:flex; flex-direction:column; align-items:center; gap:3px;
+    color:#a9a08c; font-family:inherit; font-size:10.5px; font-weight:700; cursor:pointer; position:relative;
+    padding:4px 8px;
+  }
+  .nav-btn .nic{ font-size:19px; }
+  .nav-btn.active{ color:var(--forest); }
+  .nav-btn .badge{
+    position:absolute; top:-2px; left:2px; background:var(--tomato); color:#fff; font-size:9px;
+    min-width:15px; height:15px; border-radius:999px; display:flex; align-items:center; justify-content:center;
+    font-weight:800; padding:0 2px;
+  }
+  .back-x{
+    background:none; border:none; font-size:18px; color:var(--ink); cursor:pointer; padding:0 4px;
+  }
+
+  ::selection{ background:var(--gold); color:#fff; }
+</style>
+</head>
+<body>
+<div id="app">
+
+  <!-- ============ HOME ============ -->
+  <section class="screen active" id="screen-home">
+    <div class="leafy-bg">
+      <div class="topbar">
+        <div class="loc-pill">📍 أقرب فرع لك <span class="city">— المنصورة، مصر</span></div>
+        <div class="top-icons">
+          <button class="icon-btn notif" onclick="go('account')">🔔<span class="dot"></span></button>
+          <button class="icon-btn" onclick="go('account')">👤</button>
+        </div>
+      </div>
+      <div class="hero">
+        <h1 class="display tagline">من الطبيعة<br>إلى بيتك 🌿</h1>
+        <p class="sub">خضار وفواكه طازجة.. يوميًا</p>
+        <div class="search-bar" onclick="go('search')">
+          <span class="go">🔍</span>
+          <input type="text" placeholder="ابحث عن خضار أو فاكهة..." readonly>
+        </div>
+      </div>
+    </div>
+    <div class="body-scroll">
+      <div class="section-title" onclick="openCategory('fruit')"><span>الفواكه 🍊</span><span class="chev">‹</span></div>
+      <div class="quick-scroll" id="home-fruit-scroll"></div>
+
+      <div class="section-title" onclick="openCategory('veg')"><span>الخضروات 🥦</span><span class="chev">‹</span></div>
+      <div class="quick-scroll" id="home-veg-scroll"></div>
+
+      <div class="banner-footer display">
+        <p style="font-size:20px;">خضار وفواكه طازجة<br>جودة مضمونة 🧺</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CATEGORY (veg/fruit shared) ============ -->
+  <section class="screen" id="screen-category">
+    <div class="leafy-bg">
+      <div class="topbar">
+        <div class="loc-pill">📍 أقرب فرع لك <span class="city">— المنصورة</span></div>
+        <div class="top-icons">
+          <button class="icon-btn notif">🔔<span class="dot"></span></button>
+          <button class="icon-btn" onclick="go('account')">👤</button>
+        </div>
+      </div>
+      <div class="sign-wrap"><div class="sign display"><h2 id="cat-title">الخضروات</h2><span id="cat-emoji">🌿</span></div></div>
+    </div>
+    <div class="body-scroll">
+      <div class="search-bar small" style="margin-bottom:14px;">
+        <span class="go">🔍</span>
+        <input type="text" id="cat-search" placeholder="ابحث عن صنف..." oninput="renderCategoryGrid()">
+      </div>
+      <div class="chips" id="cat-chips"></div>
+      <div class="grid" id="cat-grid"></div>
+    </div>
+  </section>
+
+  <!-- ============ SEARCH ============ -->
+  <section class="screen" id="screen-search">
+    <div class="topbar" style="background:var(--forest-deep);">
+      <button class="back-x" onclick="go('home')">✕</button>
+      <div class="search-bar small" style="flex:1; margin:0 10px;">
+        <span class="go">🔍</span>
+        <input type="text" id="search-input" placeholder="طماطم" oninput="renderSearch()" autofocus>
+      </div>
+      <div style="width:18px;"></div>
+    </div>
+    <div class="body-scroll" style="padding-top:10px;">
+      <p style="font-weight:800; color:var(--wood-dark); margin:4px 2px 12px;" id="search-count">نتائج البحث</p>
+      <div id="search-results"></div>
+    </div>
+  </section>
+
+  <!-- ============ FAVORITES ============ -->
+  <section class="screen" id="screen-fav">
+    <div class="leafy-bg">
+      <div class="topbar">
+        <div class="loc-pill">📍 أقرب فرع لك <span class="city">— المنصورة</span></div>
+        <div class="top-icons">
+          <button class="icon-btn notif">🔔<span class="dot"></span></button>
+          <button class="icon-btn" onclick="go('account')">👤</button>
+        </div>
+      </div>
+      <div class="sign-wrap"><div class="sign display"><h2>المفضلة</h2><span>💚</span></div></div>
+    </div>
+    <div class="body-scroll">
+      <div class="chips" id="fav-chips"></div>
+      <div id="fav-list"></div>
+    </div>
+  </section>
+
+  <!-- ============ CART ============ -->
+  <section class="screen" id="screen-cart">
+    <div class="leafy-bg">
+      <div class="topbar">
+        <div class="loc-pill">📍 أقرب فرع لك <span class="city">— المنصورة</span></div>
+        <div class="top-icons">
+          <button class="icon-btn notif">🔔<span class="dot"></span></button>
+          <button class="icon-btn" onclick="go('account')">👤</button>
+        </div>
+      </div>
+      <div class="sign-wrap"><div class="sign display"><h2>السلة</h2><span>🛒</span></div></div>
+    </div>
+    <div class="body-scroll" id="cart-scroll" style="padding-bottom:14px;">
+      <div id="cart-list"></div>
+    </div>
+    <div class="cart-summary">
+      <div class="total-row"><span class="label">الإجمالي الكلي</span><span class="value" id="cart-total">0 ج.م</span></div>
+      <button class="checkout-btn" id="checkout-btn" onclick="checkout()">🚚 إتمام الشراء</button>
+    </div>
+  </section>
+
+  <!-- ============ ACCOUNT ============ -->
+  <section class="screen" id="screen-account">
+    <div class="leafy-bg">
+      <div class="topbar">
+        <div class="loc-pill">📍 أقرب فرع لك <span class="city">— المنصورة</span></div>
+        <div class="top-icons">
+          <button class="icon-btn notif">🔔<span class="dot"></span></button>
+          <div class="icon-btn" style="background:var(--gold); border-color:var(--gold); color:var(--wood-dark);">👤</div>
+        </div>
+      </div>
+      <div class="sign-wrap"><div class="sign display"><h2>حسابي</h2><span>👤</span></div></div>
+    </div>
+    <div class="body-scroll">
+      <div class="profile-card">
+        <div class="profile-head">
+          <div class="avatar">👤</div>
+          <div>
+            <p class="name">أحمد محمد</p>
+            <p class="mail">ahmed@gmail.com</p>
+          </div>
+          <button class="edit-btn">✎ تعديل البيانات</button>
+        </div>
+        <div class="info-line"><span class="ic">📞</span> 01012345678</div>
+        <div class="info-line"><span class="ic">📍</span> المنصورة - مصر</div>
+        <div class="info-line"><span class="ic">📅</span> تاريخ الانضمام: 2025/09/01</div>
+      </div>
+      <div class="orders-box">
+        <h3>الطلبات السابقة</h3>
+        <div id="orders-list"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONFIRMATION ============ -->
+  <section class="screen" id="screen-confirm">
+    <div class="leafy-bg" style="flex:1; display:flex;">
+      <div class="confirm-wrap">
+        <div class="check-circle">✔</div>
+        <h2 class="display">تم تأكيد طلبك!</h2>
+        <p style="margin:-12px 0 20px; opacity:0.9; font-size:13.5px;">شكرًا لاختيارك منتجاتنا الطازجة</p>
+        <div class="confirm-card">
+          <div class="line"><span>رقم الطلب</span><b id="conf-id">#1234</b></div>
+          <div class="line"><span>تاريخ الطلب</span><b id="conf-date">—</b></div>
+          <div class="line"><span>إجمالي المبلغ</span><b id="conf-total">0 ج.م</b></div>
+        </div>
+        <button class="track-btn" onclick="go('home')">🚚 متابعة الطلب</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ BOTTOM NAV ============ -->
+  <nav class="bottom-nav" id="bottom-nav">
+    <button class="nav-btn" data-tab="home" onclick="go('home')"><span class="nic">🏠</span>الرئيسية</button>
+    <button class="nav-btn" data-tab="search" onclick="go('search')"><span class="nic">🔍</span>بحث</button>
+    <button class="nav-btn" data-tab="cart" onclick="go('cart')"><span class="nic">🛒</span>السلة<span class="badge" id="nav-cart-badge" style="display:none;">0</span></button>
+    <button class="nav-btn" data-tab="fav" onclick="go('fav')"><span class="nic">🤍</span>المفضلة</button>
+    <button class="nav-btn" data-tab="account" onclick="go('account')"><span class="nic">👤</span>حسابي</button>
+  </nav>
+</div>
+
+<script>
+/* ---------------- DATA ---------------- */
+const PRODUCTS = [
+  {id:'v1', name:'طماطم', price:15, icon:'🍅', cat:'veg', tag:'خضروات ورقية'},
+  {id:'v2', name:'خيار', price:12, icon:'🥒', cat:'veg', tag:'خضروات أخرى'},
+  {id:'v3', name:'بطاطس', price:10, icon:'🥔', cat:'veg', tag:'خضروات أخرى'},
+  {id:'v4', name:'جزر', price:12, icon:'🥕', cat:'veg', tag:'خضروات أخرى'},
+  {id:'v5', name:'بصل', price:8,  icon:'🧅', cat:'veg', tag:'بصليات'},
+  {id:'v6', name:'خس',  price:10, icon:'🥬', cat:'veg', tag:'ورقيات'},
+  {id:'v7', name:'فلفل أخضر', price:14, icon:'🫑', cat:'veg', tag:'خضروات أخرى'},
+  {id:'v8', name:'فلفل ألوان', price:18, icon:'🫑', cat:'veg', tag:'خضروات أخرى'},
+  {id:'f1', name:'فراولة', price:25, icon:'🍓', cat:'fruit', tag:'موسمية'},
+  {id:'f2', name:'موز', price:12, icon:'🍌', cat:'fruit', tag:'استوائية'},
+  {id:'f3', name:'برتقال', price:15, icon:'🍊', cat:'fruit', tag:'استوائية'},
+  {id:'f4', name:'تفاح', price:20, icon:'🍎', cat:'fruit', tag:'موسمية'},
+  {id:'f5', name:'عنب', price:18, icon:'🍇', cat:'fruit', tag:'موسمية'},
+  {id:'f6', name:'مانجو', price:28, icon:'🥭', cat:'fruit', tag:'استوائية'},
+  {id:'f7', name:'رمان', price:35, icon:'🍎', cat:'fruit', tag:'موسمية'},
+  {id:'f8', name:'كيوي', price:30, icon:'🥝', cat:'fruit', tag:'استوائية'},
+];
+const byId = id => PRODUCTS.find(p=>p.id===id);
+
+/* ---------------- STATE ---------------- */
+let state = {
+  cart: {},          // id -> qty
+  favorites: new Set(),
+  qtySel: {},         // per-card selected qty before adding
+  catContext: 'veg',
+  catFilter: 'الكل',
+  favFilter: 'الكل',
+  orders: [
+    {id:'#1234', date:'2025/09/10', status:'تم التوصيل', icon:'🍓'},
+    {id:'#1098', date:'2025/08/28', status:'تم التوصيل', icon:'🥭'},
+    {id:'#0876', date:'2025/08/15', status:'قيد التجهيز', icon:'🥕'},
+  ],
+  orderSeq: 1235
+};
+PRODUCTS.forEach(p=>state.qtySel[p.id]=1);
+
+/* ---------------- NAV ---------------- */
+function go(tab){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  const map = {home:'screen-home',search:'screen-search',cart:'screen-cart',fav:'screen-fav',account:'screen-account',category:'screen-category',confirm:'screen-confirm'};
+  document.getElementById(map[tab]).classList.add('active');
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active', b.dataset.tab===tab));
+  document.getElementById('bottom-nav').style.display = (tab==='confirm') ? 'none':'flex';
+  if(tab==='search'){ renderSearch(); setTimeout(()=>document.getElementById('search-input').focus(),80); }
+  if(tab==='fav') renderFavorites();
+  if(tab==='cart') renderCart();
+  if(tab==='account') renderOrders();
+  if(tab==='home') renderHome();
+  window.scrollTo(0,0);
+}
+function openCategory(type){
+  state.catContext = type;
+  state.catFilter = 'الكل';
+  document.getElementById('cat-title').textContent = type==='veg' ? 'الخضروات' : 'الفواكه';
+  document.getElementById('cat-emoji').textContent = type==='veg' ? '🌿' : '🍊';
+  document.getElementById('cat-search').value='';
+  renderChips();
+  renderCategoryGrid();
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById('screen-category').classList.add('active');
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  window.scrollTo(0,0);
+}
+
+/* ---------------- CART HELPERS ---------------- */
+function cartCount(){ return Object.values(state.cart).reduce((a,b)=>a+b,0); }
+function cartTotal(){ return Object.entries(state.cart).reduce((sum,[id,qty])=>sum+byId(id).price*qty,0); }
+function updateCartBadge(){
+  const c = cartCount();
+  const badge = document.getElementById('nav-cart-badge');
+  if(c>0){ badge.style.display='flex'; badge.textContent=c; } else { badge.style.display='none'; }
+}
+function addToCart(id, qty){
+  state.cart[id] = (state.cart[id]||0) + qty;
+  updateCartBadge();
+}
+function setCartQty(id, qty){
+  if(qty<=0){ delete state.cart[id]; } else { state.cart[id]=qty; }
+  updateCartBadge(); renderCart();
+}
+function toggleFav(id){
+  if(state.favorites.has(id)) state.favorites.delete(id); else state.favorites.add(id);
+}
+
+/* ---------------- CARD BUILDER ---------------- */
+function stepperHTML(id, small){
+  const q = state.qtySel[id];
+  const sz = small ? 'stepper' : 'stepper';
+  return `<div class="${sz}">
+      <button onclick="stepQty('${id}',1)">+</button>
+      <span class="qty">${q}</span>
+      <button onclick="stepQty('${id}',-1)">−</button>
+    </div>`;
+}
+function stepQty(id, delta){
+  state.qtySel[id] = Math.max(1, state.qtySel[id]+delta);
+  refreshAllViews();
+}
+function productCard(p){
+  const fav = state.favorites.has(p.id) ? 'active' : '';
+  return `<div class="card">
+    <button class="fav-btn ${fav}" onclick="toggleFav('${p.id}'); refreshAllViews();">${fav?'♥':'♡'}</button>
+    <div class="icon-wrap">${p.icon}</div>
+    <p class="name">${p.name}</p>
+    <p class="price">${p.price} ج.م / كجم</p>
+    ${stepperHTML(p.id)}
+    <button class="add-btn" onclick="clickAdd('${p.id}', this)">أضف إلى السلة</button>
+  </div>`;
+}
+function clickAdd(id, btn){
+  addToCart(id, state.qtySel[id]);
+  btn.textContent = 'أُضيف ✓';
+  btn.classList.add('added');
+  setTimeout(()=>{ btn.textContent='أضف إلى السلة'; btn.classList.remove('added'); }, 900);
+}
+function rowCard(p){
+  const fav = state.favorites.has(p.id) ? 'active' : '';
+  return `<div class="row">
+    <div class="icon-wrap">${p.icon}</div>
+    <div class="info">
+      <p class="name">${p.name}</p>
+      <p class="price">${p.price} ج.م / كجم</p>
+    </div>
+    ${stepperHTML(p.id)}
+    <button class="add-btn" style="width:auto; padding:8px 14px;" onclick="clickAdd('${p.id}', this)">أضف</button>
+  </div>`;
+}
+
+/* ---------------- HOME ---------------- */
+function renderHome(){
+  const fruitScroll = document.getElementById('home-fruit-scroll');
+  const vegScroll = document.getElementById('home-veg-scroll');
+  fruitScroll.innerHTML = PRODUCTS.filter(p=>p.cat==='fruit').map(p=>`
+    <div class="quick-item" onclick="openCategory('fruit')"><div class="circle">${p.icon}</div><span>${p.name}</span></div>`).join('');
+  vegScroll.innerHTML = PRODUCTS.filter(p=>p.cat==='veg').map(p=>`
+    <div class="quick-item" onclick="openCategory('veg')"><div class="circle">${p.icon}</div><span>${p.name}</span></div>`).join('');
+}
+
+/* ---------------- CATEGORY ---------------- */
+function renderChips(){
+  const items = PRODUCTS.filter(p=>p.cat===state.catContext);
+  const tags = ['الكل', ...new Set(items.map(p=>p.tag))];
+  document.getElementById('cat-chips').innerHTML = tags.map(t=>
+    `<div class="chip ${t===state.catFilter?'active':''}" onclick="setCatFilter('${t}')">${t}</div>`).join('');
+}
+function setCatFilter(t){ state.catFilter=t; renderChips(); renderCategoryGrid(); }
+function renderCategoryGrid(){
+  const q = (document.getElementById('cat-search').value||'').trim();
+  let items = PRODUCTS.filter(p=>p.cat===state.catContext);
+  if(state.catFilter!=='الكل') items = items.filter(p=>p.tag===state.catFilter);
+  if(q) items = items.filter(p=>p.name.includes(q));
+  const grid = document.getElementById('cat-grid');
+  grid.innerHTML = items.length ? items.map(productCard).join('') :
+    `<div class="empty-state" style="grid-column:1/-1;"><span class="emoji">🥕</span><p>لا توجد أصناف مطابقة</p></div>`;
+}
+
+/* ---------------- SEARCH ---------------- */
+function renderSearch(){
+  const q = (document.getElementById('search-input').value||'').trim();
+  const results = q ? PRODUCTS.filter(p=>p.name.includes(q)) : [];
+  document.getElementById('search-count').textContent = q ? `نتائج البحث (${results.length})` : 'اكتب اسم الصنف للبحث';
+  const box = document.getElementById('search-results');
+  if(!q){ box.innerHTML=''; return; }
+  box.innerHTML = results.length ? results.map(rowCard).join('') :
+    `<div class="empty-state"><span class="emoji">🔍</span><p>لا نتائج مطابقة لـ "${q}"</p></div>`;
+}
+
+/* ---------------- FAVORITES ---------------- */
+function renderFavorites(){
+  const tags = ['الكل','فواكه','خضروات'];
+  document.getElementById('fav-chips').innerHTML = tags.map(t=>
+    `<div class="chip ${t===state.favFilter?'active':''}" onclick="setFavFilter('${t}')">${t}</div>`).join('');
+  let items = PRODUCTS.filter(p=>state.favorites.has(p.id));
+  if(state.favFilter==='فواكه') items = items.filter(p=>p.cat==='fruit');
+  if(state.favFilter==='خضروات') items = items.filter(p=>p.cat==='veg');
+  document.getElementById('fav-list').innerHTML = items.length ? items.map(rowCard).join('') :
+    `<div class="empty-state"><span class="emoji">🤍</span><p>مفضلتك فارغة</p><p style="font-weight:500; font-size:12.5px;">اضغط على القلب بجانب أي صنف لإضافته هنا</p></div>`;
+}
+function setFavFilter(t){ state.favFilter=t; renderFavorites(); }
+
+/* ---------------- CART ---------------- */
+function renderCart(){
+  const ids = Object.keys(state.cart);
+  const list = document.getElementById('cart-list');
+  const btn = document.getElementById('checkout-btn');
+  if(!ids.length){
+    list.innerHTML = `<div class="empty-state"><span class="emoji">🛒</span><p>سلتك فارغة</p><div class="cta" onclick="go('home')">تسوّق الآن</div></div>`;
+    btn.disabled = true;
+  } else {
+    list.innerHTML = ids.map(id=>{
+      const p = byId(id); const qty = state.cart[id];
+      return `<div class="row">
+        <div class="icon-wrap">${p.icon}</div>
+        <div class="info"><p class="name">${p.name}</p><p class="price">${p.price} ج.م / كجم</p></div>
+        <div class="stepper">
+          <button onclick="setCartQty('${id}', ${qty+1})">+</button>
+          <span class="qty">${qty}</span>
+          <button onclick="setCartQty('${id}', ${qty-1})">−</button>
+        </div>
+        <button class="trash" onclick="setCartQty('${id}', 0)">🗑</button>
+      </div>`;
+    }).join('');
+    btn.disabled = false;
+  }
+  document.getElementById('cart-total').textContent = cartTotal() + ' ج.م';
+}
+function checkout(){
+  if(!cartCount()) return;
+  const id = '#' + (state.orderSeq++);
+  const total = cartTotal();
+  const today = new Date();
+  const dateStr = today.toISOString().slice(0,10).replaceAll('-','/');
+  state.orders.unshift({id, date:dateStr, status:'قيد التجهيز', icon: byId(Object.keys(state.cart)[0]).icon});
+  document.getElementById('conf-id').textContent = id;
+  document.getElementById('conf-date').textContent = dateStr;
+  document.getElementById('conf-total').textContent = total + ' ج.م';
+  state.cart = {};
+  updateCartBadge();
+  go('confirm');
+}
+
+/* ---------------- ACCOUNT / ORDERS ---------------- */
+function renderOrders(){
+  document.getElementById('orders-list').innerHTML = state.orders.map(o=>`
+    <div class="order-row">
+      <div class="oicon">${o.icon}</div>
+      <div class="otext"><p>طلب رقم ${o.id}</p><span>${o.date}</span></div>
+      <span class="status-pill ${o.status==='تم التوصيل'?'status-delivered':'status-prep'}">${o.status}</span>
+    </div>`).join('');
+}
+
+/* ---------------- REFRESH ---------------- */
+function refreshAllViews(){
+  const active = document.querySelector('.screen.active').id;
+  if(active==='screen-home') renderHome();
+  if(active==='screen-category') renderCategoryGrid();
+  if(active==='screen-search') renderSearch();
+  if(active==='screen-fav') renderFavorites();
+  if(active==='screen-cart') renderCart();
+  if(active==='screen-account') renderOrders();
+}
+
+/* ---------------- INIT ---------------- */
+renderHome();
+updateCartBadge();
+</script>
+</body>
+</html>
